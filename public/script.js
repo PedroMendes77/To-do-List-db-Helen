@@ -10,49 +10,57 @@ class Task {
 }
 
 class TaskManager {
-    constructor() {
-        this.tasks = [];
+    constructor(){
+        this.taskList = document.getElementById('task-list');
+        this.loadTasks();
     }
 
-    addTask(description) {
-        const task = new Task(description);
-        this.tasks.push(task);
-        this.displayTasks();
+    async loadTasks(){
+        const response = await fetch ('/tasks');
+        const tasks = await response.json();
+        this.render(tasks);
     }
 
-    removeTask(index) {
-        this.tasks.splice(index, 1);
-        this.displayTasks();
-    }
-
-    toggleTaskCompletion(index) {
-        this.tasks[index].toggleComplete();
-        this.displayTasks();
-    }
-
-    displayTasks() {
-        const taskList = document.getElementById('task-list');
-        taskList.innerHTML = '';
-
-        this.tasks.forEach((task, index) => {
-            const taskItem = document.createElement('li');
-            taskItem.className = task.completed ? 'completed' : '';
-
-            const taskDescription = document.createElement('span');
-            taskDescription.textContent = task.description;
-            taskDescription.addEventListener('click', () => this.toggleTaskCompletion(index));
-
-            const removeButton = document.createElement('button');
-            removeButton.className = 'remove-btn';
-            removeButton.textContent = 'Remove';
-            removeButton.addEventListener('click', () => this.removeTask(index));
-
-            taskItem.appendChild(taskDescription);
-            taskItem.appendChild(removeButton);
-            taskList.appendChild(taskItem);
+    async addTask(description){
+        await fetch('/tasks', {
+          method: 'POST',
+          headers: {'Content-type': 'application/json'},
+          body: JSON.stringify({description})
         });
+        this.loadTasks();
+    } 
+      async removeTask(id){
+        await fetch(`/tasks/${id}`, {method: 'DELETE'})
+        this.loadTasks();
+      }
+
+     async toggleTask(id){
+        await fetch(`/tasks/${id}/toggle`, {method: 'PATCH'})
+        this.loadTasks(); 
     }
-}
+         render(tasks){
+          this.taskList.innerHTML='';
+
+          tasks.forEach(task => {
+            const li = document.createElement('li');
+            li.className = task.completed ? 'Completed' : '';
+
+            const span = document.createElement('span');
+            span.textContent = task.description;
+            span.addEventListener('click', () => this.toggleTask(task.id));
+
+            const removebtn = document.createElement('button');
+            removebtn.className = 'remove-btn';
+            removebtn.textContent = 'Remove'
+            removebtn.addEventListener('click', () => this.removeTask(task.id));
+
+            li.appendChild(span);
+            li.appendChild(removebtn);
+            this.taskList.appendChild(li);
+          });
+      }
+   }
+
 
 document.addEventListener('DOMContentLoaded', () => {
     const taskManager = new TaskManager();

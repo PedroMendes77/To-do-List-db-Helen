@@ -1,19 +1,24 @@
 body{
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: UnifrakturMaguntia;
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
-    background-color: #5f5f5f;
+    background-color: rgb(255, 0, 0); 
+    background-image: url("https://c4.wallpaperflare.com/wallpaper/407/964/932/flamengo-clube-de-regatas-do-flamengo-red-black-wallpaper-preview.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
     margin: 0;
+    box-shadow: 0 0 10px #ff0000
 }
 
 .container{
-    background-color: rgb(80, 80, 80);
+    background-color: transparent;
     padding: 20px;
     border-radius: 8px;
-    box-shadow: 0 0 10px rgb(0, 0, 0);
+    box-shadow: 0 0 10px transparent;
     width: 300px;
+    color: rgb(255, 255, 255);
 }
 
 h1{
@@ -28,7 +33,7 @@ h1{
 input{
     flex: 1;
     padding: 10px;
-    border: 1px solid #000000; 
+    border: 1px solid transparent; 
     border-radius: 4px; 
 }
 
@@ -40,6 +45,7 @@ button{
     cursor: pointer;
     border-radius: 4px;
     margin-left: 10px;
+    box-shadow: 0 0 10px #1a672b ;
 }
 
 button:hover{
